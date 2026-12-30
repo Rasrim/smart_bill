@@ -1,6 +1,8 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smart_bill/app.dart';
+import 'package:smart_bill/di/service_locator.dart';
 
-void main(){
-    runApp(const MyApp());
+void main() {
+  configureDependencies();
+  runApp(const MyApp());
 }
