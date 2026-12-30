@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smart_bill/pages/login_pages.dart';
+import 'package:smart_bill/theme/app_theme.dart';
+import 'package:smart_bill/widgets/brand_mark.dart';
 
 class WelcomePage extends StatefulWidget {
-  final VoidCallback? onFinished;
-
   const WelcomePage({super.key, this.onFinished});
+
+  final VoidCallback? onFinished;
 
   @override
   State<WelcomePage> createState() => _WelcomePageState();
@@ -13,42 +14,50 @@ class WelcomePage extends StatefulWidget {
 
 class _WelcomePageState extends State<WelcomePage> {
   final PageController _pageController = PageController();
+  int _currentPage = 0;
 
-  int currentPage = 0;
-
-  final List<Map<String, String>> welcomeData = [
-    {
-      'title': 'Hardware Shop Management',
-      'description':
-          'Manage your shop, track inventory, create bills and grow your business all in one place.',
-    },
-    {
-      'title': 'Smart Inventory Management',
-      'description':
-          'Manage products, organize categories and keep track of your stock. Never lose sight of your inventory.',
-    },
-    {
-      'title': 'Easy Billing & Sales Tracking',
-      'description':
-          'Create accurate bills, manage customers and suppliers, and monitor your sales and profits easily.',
-    },
+  static const _slides = [
+    (
+      icon: Icons.point_of_sale_rounded,
+      title: 'Billing that keeps up',
+      description: 'Create clear, accurate bills in seconds and keep every sale in one place.',
+      tint: Color(0xFFE1F5EF),
+    ),
+    (
+      icon: Icons.inventory_2_rounded,
+      title: 'Stock, always in view',
+      description:
+          'Know what is moving, what is running low, and what needs a reorder.',
+      tint: Color(0xFFE8F0FF),
+    ),
+    (
+      icon: Icons.insights_rounded,
+      title: 'Grow with confidence',
+      description: 'See your shop’s performance at a glance and make your next move count.',
+      tint: Color(0xFFFFF1D7),
+    ),
   ];
 
-  void nextPage() {
-  if (currentPage < 2) {
-    _pageController.nextPage(
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
-  } else {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const LoginPage(),
-      ),
+  void _finish() {
+    if (widget.onFinished != null) {
+      widget.onFinished!();
+      return;
+    }
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(builder: (_) => const LoginPage()),
     );
   }
-}
+
+  void _continue() {
+    if (_currentPage == _slides.length - 1) {
+      _finish();
+    } else {
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -58,194 +67,127 @@ class _WelcomePageState extends State<WelcomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF075C50),
-              Color(0xFF003D36),
-              Color(0xFF001F1C),
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: Center(
-            child: Container(
-              width: double.infinity,
-              height: MediaQuery.of(context).size.height * 0.75,
-              margin: const EdgeInsets.symmetric(horizontal: 18),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(30),
-              ),
-              child: Column(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 22),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const SizedBox(height: 65),
-
-                  // SmartBill Logo
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 58,
-                        height: 45,
-                        child: Stack(
-                          children: [
-                            const Positioned(
-                              left: 0,
-                              top: 0,
-                              child: Icon(
-                                Icons.receipt_long_outlined,
-                                size: 43,
-                                color: Color(0xFF071F50),
-                              ),
-                            ),
-                            Positioned(
-                              right: 0,
-                              bottom: 3,
-                              child: Container(
-                                padding: const EdgeInsets.all(2),
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFF00BFA5),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(
-                                  Icons.check,
-                                  color: Colors.white,
-                                  size: 15,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 3),
-                      RichText(
-                        text: const TextSpan(
-                          style: TextStyle(
-                            fontSize: 29,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: -1.2,
-                          ),
-                          children: [
-                            TextSpan(
-                              text: 'Smart',
-                              style: TextStyle(
-                                color: Color(0xFF071F50),
-                              ),
-                            ),
-                            TextSpan(
-                              text: 'Bill',
-                              style: TextStyle(
-                                color: Color(0xFF00BFA5),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 20),
-
-                  // Subtitle
-                  const Text(
-                    'Hardware Shop Management',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF555555),
-                    ),
-                  ),
-
-                  // Welcome page content
-                  Expanded(
-                    child: PageView.builder(
-                      controller: _pageController,
-                      itemCount: welcomeData.length,
-                      onPageChanged: (index) {
-                        setState(() {
-                          currentPage = index;
-                        });
-                      },
-                      itemBuilder: (context, index) {
-                        return Center(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                            ),
-                            child: Text(
-                              welcomeData[index]['description']!,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                height: 1.5,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF555555),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-
-                  // Three pagination dots
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(
-                      3,
-                      (index) => AnimatedContainer(
-                        duration: const Duration(milliseconds: 250),
-                        margin: const EdgeInsets.symmetric(horizontal: 2),
-                        width: 7,
-                        height: 7,
-                        decoration: BoxDecoration(
-                          color: currentPage == index
-                              ? Colors.black87
-                              : Colors.black26,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 14),
-
-                  // Get Started Button
-                  SizedBox(
-                    width: double.infinity,
-                    height: 44,
-                    child: ElevatedButton(
-                      onPressed: nextPage,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF00B494),
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                      ),
-                      child: const Text(
-                        'Get Started',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 40),
+                  const BrandMark(compact: true),
+                  TextButton(onPressed: _finish, child: const Text('Skip')),
                 ],
               ),
-            ),
+              const SizedBox(height: 22),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Your shop, in sync.',
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.7,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Everything you need to run a smarter business.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Expanded(
+                child: PageView.builder(
+                  controller: _pageController,
+                  itemCount: _slides.length,
+                  onPageChanged: (index) =>
+                      setState(() => _currentPage = index),
+                  itemBuilder: (context, index) {
+                    final slide = _slides[index];
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 18),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: 220,
+                            height: 220,
+                            decoration: BoxDecoration(
+                              color: slide.tint,
+                              borderRadius: BorderRadius.circular(70),
+                            ),
+                            child: Icon(
+                              slide.icon,
+                              size: 104,
+                              color: AppTheme.brand,
+                            ),
+                          ),
+                          const SizedBox(height: 32),
+                          Text(
+                            slide.title,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.5,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 330),
+                            child: Text(
+                              slide.description,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                height: 1.5,
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  _slides.length,
+                  (index) => AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                    width: _currentPage == index ? 22 : 7,
+                    height: 7,
+                    decoration: BoxDecoration(
+                      color: _currentPage == index
+                          ? AppTheme.brand
+                          : theme.colorScheme.outlineVariant,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 22),
+              SizedBox(
+                width: double.infinity,
+                height: 54,
+                child: FilledButton(
+                  onPressed: _continue,
+                  child: Text(
+                    _currentPage == _slides.length - 1
+                        ? 'Get started'
+                        : 'Continue',
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
