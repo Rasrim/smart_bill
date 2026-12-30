@@ -2,7 +2,7 @@ name: smart_bill
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
@@ -34,6 +34,9 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  flutter_bloc: ^9.1.4
+  get_it: ^9.3.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
@@ -51,7 +54,6 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
@@ -87,3 +89,24 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+  fonts:
+    - family: GoogleSans
+      fonts:
+        - asset: lib/fonts/GoogleSans-Regular.ttf
+        - asset: lib/fonts/GoogleSans-Italic.ttf
+          style: italic
+        - asset: lib/fonts/GoogleSans-Medium.ttf
+          weight: 500
+        - asset: lib/fonts/GoogleSans-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: lib/fonts/GoogleSans-SemiBold.ttf
+          weight: 600
+        - asset: lib/fonts/GoogleSans-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: lib/fonts/GoogleSans-Bold.ttf
+          weight: 700
+        - asset: lib/fonts/GoogleSans-BoldItalic.ttf
+          weight: 700
+          style: italic
